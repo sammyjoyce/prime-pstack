@@ -22,13 +22,13 @@ npm run check          # lint + every test layer
 prime-agent -e .       # try it in a session without installing
 ```
 
-Requirements: Node 22.6+ (for `--experimental-strip-types`), bun (for the bundled `orch` and `watch-pr` tools), git.
+Requirements: Node 22.6+ (for `--experimental-strip-types`), bun (for the bundled `watch-pr` tool), git.
 
 `npm run check` runs:
 
 - `scripts/lint-skills.mjs`: frontmatter rules, the Discoverable/Hidden split, leftover Pi/Cursor seams, broken relative links, brief frontmatter.
 - `node --test` over the extension, the reground lever, and `check-plan.mjs`.
-- `bun test` over `orch` and `watch-pr` with `GIT_CONFIG_GLOBAL=/dev/null`, so your personal git hooks do not interfere.
+- `bun test` over `watch-pr` with `GIT_CONFIG_GLOBAL=/dev/null`, so your personal git hooks do not interfere.
 
 ## Syncing from upstream
 

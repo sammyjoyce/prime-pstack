@@ -5,6 +5,7 @@
 //
 // The first hop uses pi-pstack's own lever (checked out from zenspc/pi-extensions), so the
 // mechanical Cursor-to-Pi seams stay owned upstream. The second hop is scripts/reground-from-pi.mjs.
+// The check-plan test fixture is copied from pi-pstack alongside the skills.
 // Pinned commits live in upstream.lock.json; pass --latest to move them to each default branch.
 //
 //   node scripts/sync-upstream.mjs            # sync at the pinned commits (idempotent)
@@ -14,7 +15,7 @@
 // Requires git and network. Clones go under upstream/ (gitignored).
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -70,6 +71,9 @@ export function main(argv = process.argv.slice(2)) {
 	console.log(sh(args));
 
 	if (!dryRun) {
+		const fixture = join("scripts", "fixtures", "check-plan.md");
+		mkdirSync(dirname(join(ROOT, fixture)), { recursive: true });
+		copyFileSync(join(piPstack, fixture), join(ROOT, fixture));
 		const next = {
 			...lock,
 			cursor: { ...lock.cursor, commit: cursor.commit, version: cursorVersion, date: cursor.date },

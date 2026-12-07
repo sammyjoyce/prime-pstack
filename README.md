@@ -4,7 +4,7 @@
 [![upstream pstack 0.15.2](https://img.shields.io/badge/upstream%20pstack-0.15.2-blue)](https://github.com/cursor/plugins/tree/main/pstack)
 [![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**pstack for [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent).** Rigorous agent workflows you can parallelize with confidence: 23 playbooks behind one `/poteto-mode` command, 23 engineering principles the agent cites by name, multi-model review panels, and subagent briefs that run as native `rlm.spawn` children.
+**pstack for [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent).** Rigorous agent workflows you can parallelize with confidence: 22 playbooks behind one `/poteto-mode` command, 24 engineering principles the agent cites by name, multi-model review panels, and subagent briefs that run as native `rlm.spawn` children.
 
 This is a port of [Lauren Tan's pstack](https://github.com/cursor/plugins/tree/main/pstack) (Cursor) by way of [`@zenspc/pi-pstack`](https://github.com/zenspc/pi-extensions/tree/master/packages/pi-pstack) (Pi). The skills are upstream's, synced mechanically and pinned in [`upstream.lock.json`](upstream.lock.json). What is new here is the Prime Agent grounding: delegation, transcripts, heartbeats, goals, MCP discovery, and a model roster that resolves per session.
 
@@ -22,7 +22,7 @@ Or try it for one session:
 prime-agent -e git:github.com/sammyjoyce/prime-pstack
 ```
 
-Requires Prime Agent. No other package: subagents are native `rlm.spawn` children. The bundled `orch` and `watch-pr` tools (orchestrate and babysit playbooks) need [bun](https://bun.sh).
+Requires Prime Agent. No other package: subagents are native `rlm.spawn` children. The bundled `watch-pr` tool (babysit and shipping playbooks) needs [bun](https://bun.sh).
 
 ## Get started
 
@@ -38,13 +38,13 @@ New here? [docs/guide.md](docs/guide.md) walks through setup, a first task, fan-
 
 ## What you get
 
-- **47 skills** (upstream pstack 0.15.2).
-  - `poteto-mode`: the entry point. 23 playbooks: investigation, bug fix, perf, hillclimb, runtime and trace forensics, feature, refactoring, prototype, visual parity, authoring a skill, eval, babysit, shipping, autonomous run, orchestrate, autopilot-full, autopilot-stack, session pickup, pause safely, multi-phase plan, worktree cleanup, opening a PR.
+- **60 skills** (upstream pstack 0.15.51).
+  - `poteto-mode`: the entry point. 22 playbooks: investigation, bug fix, perf, hillclimb, runtime and trace forensics, feature, refactoring, prototype, visual parity, authoring a skill, eval, babysit, shipping, autonomous run, autopilot-full, autopilot-stack, session pickup, pause safely, multi-phase plan, worktree cleanup, opening a PR.
   - Workflow skills: `how`, `why`, `recall`, `blast-radius`, `architect`, `arena`, `swarm`, `interrogate`, `reflect`, `teach`, `tdd`, `no-comments`, `unslop`, `deslop`, `bro`, `figure-it-out`, `show-me-your-work`, `create-verification-skill`, `maintain-verification-skill`, `automate-me`, `technical-writing`, `typescript-best-practices`.
-  - 23 `principle-*` skills, one rule each, indexed inline by `poteto-mode`.
+  - 24 `principle-*` skills, one rule each, indexed inline by `poteto-mode`.
 - **2 subagent briefs** in [`agents/`](agents/): `poteto-agent` (runs poteto's style end to end) and `comment-sicko` (read-only comment reviewer, used by `no-comments`). A skill that says "spawn a comment-sicko child" means: paste the brief above the scope and `rlm.spawn` it.
 - **The extension**: `/poteto-mode`, `/setup-pstack`, `/pstack`, and per-turn injection of the resolved model roster plus a `pstack skills dir:` line, so a child spawned with the `poteto-agent` brief can find the hidden `poteto-mode` skill.
-- **Bundled tools** under `skills/poteto-mode/scripts/`: `orch` (coordination ledger), `watch-pr` (PR readiness), `check-plan.mjs` (multi-phase plan lint), `worktree-audit.sh`.
+- **Bundled tools** under `skills/poteto-mode/scripts/`: `watch-pr` (PR readiness), `check-plan.mjs` (multi-phase plan lint), `worktree-audit.sh`.
 
 ## Model roster
 

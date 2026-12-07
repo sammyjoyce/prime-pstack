@@ -4,16 +4,16 @@
     "repo": "https://github.com/cursor/plugins.git",
     "branch": "main",
     "path": "pstack",
-    "commit": "5bf2b1544db739998121a306340631963c2ff3de",
-    "version": "0.15.2",
-    "date": "2026-09-12T20:38:59-07:00"
+    "commit": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+    "version": "0.15.51",
+    "date": "2026-12-06T18:07:49-08:00"
   },
   "pi": {
     "repo": "https://github.com/zenspc/pi-extensions.git",
     "branch": "master",
     "path": "packages/pi-pstack",
-    "commit": "10eb5399458a3946d287edba8d6cbfcf16952658",
-    "version": "0.6.0",
-    "date": "2026-09-09T20:25:28+05:30"
+    "commit": "2ca80cf428f79fd1d3c885f8afe0995f3820aa12",
+    "version": "0.11.0",
+    "date": "2026-11-26T18:41:28+05:30"
   }
 }
